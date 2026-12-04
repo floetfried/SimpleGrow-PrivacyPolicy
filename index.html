@@ -1,117 +1,306 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simple Grow App – Privacy Policy</title>
+  <title>Simple Grow App – Datenschutz / Privacy</title>
   <style>
+    :root {
+      --bg: #0e1412;
+      --bg2: #16201c;
+      --card: #1b2420;
+      --stroke: #2c3a34;
+      --mint: #7cffd4;
+      --text: #e8f2ee;
+      --muted: #9aa8a2;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background: #050505;
-      color: #c0c0c0;
-      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.7;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 40px 20px;
+      padding: 32px 16px;
     }
     .card {
-      max-width: 680px;
       width: 100%;
-      background: #0a0a0a;
-      border: 1px solid #1a1a1a;
-      border-radius: 16px;
-      padding: 40px;
+      max-width: 760px;
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 22px;
+      padding: 32px;
+    }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
     }
     h1 {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
-      color: #4caf50;
-      margin-bottom: 4px;
+      color: var(--mint);
+      letter-spacing: -0.02em;
     }
-    .sub {
-      color: #666;
-      font-size: 13px;
-      margin-bottom: 32px;
+    .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--mint);
+      color: var(--mint);
+      background: #10201a;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .lang { display: flex; gap: 6px; }
+    .lang button {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .lang button.active {
+      color: #0e1412;
+      background: var(--mint);
+      border-color: var(--mint);
+      font-weight: 700;
     }
     h2 {
-      font-size: 18px;
-      font-weight: 600;
-      color: #4caf50;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--mint);
       margin-top: 28px;
       margin-bottom: 8px;
     }
-    p { margin-bottom: 14px; color: #b0b0b0; }
-    ul { margin-bottom: 14px; padding-left: 20px; }
-    li { margin-bottom: 6px; color: #b0b0b0; }
-    strong { color: #e0e0e0; }
+    p, li { color: #cfdcd6; font-size: 15px; }
+    p { margin-bottom: 12px; }
+    ul { padding-left: 22px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+    strong { color: #ffffff; }
     code {
-      background: #141414;
-      border: 1px solid #1a1a1a;
-      border-radius: 4px;
+      background: #121a16;
+      border: 1px solid var(--stroke);
+      border-radius: 6px;
       padding: 1px 6px;
       font-size: 13px;
-      color: #4caf50;
+      color: var(--mint);
+    }
+    a { color: var(--mint); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .note {
+      border-left: 3px solid var(--mint);
+      background: #121a16;
+      border-radius: 0 10px 10px 0;
+      padding: 10px 14px;
+      margin: 16px 0;
+      color: var(--muted);
+      font-size: 14px;
     }
     .footer {
       margin-top: 32px;
-      padding-top: 20px;
-      border-top: 1px solid #1a1a1a;
-      font-size: 13px;
-      color: #666;
-    }
-    .badge {
-      display: inline-block;
-      background: #0a1a0a;
-      border: 1px solid #4caf50;
-      color: #4caf50;
-      padding: 2px 10px;
-      border-radius: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--stroke);
+      color: var(--muted);
       font-size: 12px;
-      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
     }
-    a {
-      color: #4caf50;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
+    [hidden] { display: none !important; }
+    @media (max-width: 520px) {
+      .card { padding: 22px; border-radius: 18px; }
+      h1 { font-size: 22px; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Simple Grow App</h1>
-    <div class="sub"><span class="badge">No Data</span> &nbsp; Privacy Policy</div>
+  <main class="card">
+    <div class="top">
+      <div>
+        <h1>Simple Grow App</h1>
+        <div class="sub"><span class="badge">LOCAL ONLY</span> Datenschutzerklärung · Privacy Policy</div>
+      </div>
+      <div class="lang" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de">Deutsch</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+    </div>
 
-    <p><strong>Last updated:</strong> August 16, 2026</p>
+    <!-- ========================= DEUTSCH ========================= -->
+    <section id="de">
+      <p><strong>Stand:</strong> 4. Dezember 2026 · App-Version 0.11.0</p>
 
-    <p>Simple Grow App is a plant care tracker for Android. The app helps you log waterings, track additives, and manage your plants' care history entirely on your device.</p>
+      <p>Simple Grow App ist ein privates Grow-Tagebuch für Android. Die App speichert Pflanzen, Gieß- und Pflege-Einträge, Fotos und Einstellungen ausschließlich lokal auf deinem Gerät. Es gibt keinen Account, keinen Anbieter-Server und keine Cloud-Synchronisation.</p>
 
-    <h2>1. Information Collection and Use</h2>
-    <p>Simple Grow App does <strong>not</strong> collect, store, or transmit any personal data. All data (plants, watering history, additives, settings) is stored locally on your device only. The app has no internet communication capabilities.</p>
+      <h2>1. Verantwortlicher</h2>
+      <p>
+        Manuel Huebner<br>
+        Nürnberg, Deutschland<br>
+        Kontakt: <a href="https://github.com/floetfried">github.com/floetfried</a>
+      </p>
 
-    <h2>2. Permissions</h2>
-    <p>Simple Grow App requests the <code>READ_CALENDAR</code> and <code>WRITE_CALENDAR</code> permissions solely to create, update, and delete watering reminder events in your calendar when you use the reminder feature. These permissions are used only for that purpose and grant access to no other personal data.</p>
+      <h2>2. Kurzfassung</h2>
+      <ul>
+        <li>Keine Erhebung personenbezogener Daten durch den Anbieter.</li>
+        <li>Keine Werbung, kein Tracking, keine Analyse- oder Crash-SDKs.</li>
+        <li>Keine Cloud, kein Account, keine Übertragung an Anbieter-Server.</li>
+        <li>Backups werden nur auf ausdrücklichen Export hin erstellt – du entscheidest, wohin.</li>
+      </ul>
 
-    <h2>3. Third-Party Services</h2>
-    <p>We respect your privacy. Simple Grow App does not contain any ads, nor does it use any third-party analytics, advertising networks, or crash reporting tools.</p>
+      <h2>3. Lokal gespeicherte Daten</h2>
+      <p>Die App speichert auf deinem Gerät:</p>
+      <ul>
+        <li>Grows, Pflanzen, Pflanzdatum, Wachstumsphase und Phasenstart.</li>
+        <li>Gieß- und Pflege-Einträge inklusive Zusätzen, Aktionen und Notizen.</li>
+        <li>Fotos, die du über den Android Photo Picker auswählst.</li>
+        <li>Einstellungen wie der aktuelle Grow und der lokale Kaufstatus.</li>
+      </ul>
+      <p>Diese Daten werden nicht an den Anbieter übertragen. Die App ist nicht für das Android-Cloud-Backup konfiguriert.</p>
 
-    <h2>4. Children's Privacy</h2>
-    <p>Because Simple Grow App does not collect any data, it inherently does not collect any personally identifiable information from anyone, including children under the age of 13. It is completely safe for all ages.</p>
+      <h2>4. Kalender</h2>
+      <p>Mit den Berechtigungen <code>READ_CALENDAR</code> und <code>WRITE_CALENDAR</code> schreibt die App Gieß-/Pflege-Termine und optionale Erinnerungen in deinen Systemkalender. Die Kalenderdaten werden vom jeweiligen Kalenderanbieter (z. B. Google) verarbeitet; dort gelten dessen Datenschutzbestimmungen. Ohne Berechtigung werden Einträge nur lokal gespeichert.</p>
 
-    <h2>5. Changes to This Privacy Policy</h2>
-    <p>We may update our Privacy Policy from time to time. Any changes will be posted on this page. You are advised to review this page periodically for any updates.</p>
+      <h2>5. Fotos</h2>
+      <p>Fotos wählst du über den Android Photo Picker aus. Die App kopiert das Bild in ihren lokalen App-Speicher. Es gibt keinen Upload, keine Gesichtserkennung und keine Weitergabe an Dritte.</p>
 
-    <h2>6. Contact</h2>
-    <p>If you have any questions or suggestions regarding this Privacy Policy, please contact:<br>
-    <strong>Manuel Huebner</strong><br>
-    Nuremberg, Germany<br>
-    </p>
+      <h2>6. Backup und Export</h2>
+      <p>Du kannst jederzeit ein ZIP-Backup (JSON, Kalender-ICS und Fotos) über den System-Dateidialog exportieren. Wohin die Datei gespeichert oder mit wem sie geteilt wird, entscheidest du. Der Anbieter erhält keinen Zugriff auf exportierte Dateien.</p>
+
+      <h2>7. In-App-Käufe</h2>
+      <p>Die Freischaltung „Unbegrenzte Pflanzen“ (Produkt-ID <code>unlimited_plants</code>) läuft über Google Play Billing. Google verarbeitet dabei Zahlungs- und Kontodaten. Der Anbieter erhält keine vollständigen Zahlungsdaten, sondern nur die Information, ob das Produkt freigeschaltet ist. Es gilt die <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</p>
+
+      <h2>8. Berechtigungen</h2>
+      <ul>
+        <li><code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code> – Kalender-Termine und Erinnerungen.</li>
+        <li><code>com.android.vending.BILLING</code> – einmaliger In-App-Kauf.</li>
+        <li>Keine Speicher-, Kamera-, Standort- oder Werbe-Berechtigungen.</li>
+      </ul>
+
+      <h2>9. Keine Werbung, kein Tracking</h2>
+      <p>Die App enthält keine Werbe-, Analyse- oder Crash-Reporting-SDKs. Es werden keine Nutzungsprofile erstellt und keine Daten verkauft.</p>
+
+      <h2>10. Kinder und Jugendliche</h2>
+      <p>Die App richtet sich an Erwachsene (18+) im Kontext des privaten Pflanzenanbaus. Sie erhebt keine personenbezogenen Daten und ist nicht an Kinder gerichtet.</p>
+
+      <h2>11. Speicherdauer und Löschung</h2>
+      <p>Lokale Daten bleiben auf deinem Gerät, bis du sie in der App löschst oder die App deinstallierst. Exportierte Backups liegen im von dir gewählten Speicherort und müssen dort selbst gelöscht werden.</p>
+
+      <h2>12. Deine Rechte</h2>
+      <p>Da der Anbieter keine personenbezogenen Daten auf eigenen Systemen verarbeitet, kannst du Auskunft, Berichtigung und Löschung grundsätzlich direkt in der App vornehmen. Bei Fragen zu dieser Erklärung kontaktiere uns über die oben genannte Adresse. Du hast außerdem das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren.</p>
+
+      <h2>13. Änderungen</h2>
+      <p>Diese Erklärung kann angepasst werden, wenn neue Funktionen hinzukommen. Die aktuelle Fassung ist immer auf dieser Seite abrufbar.</p>
+
+      <div class="note">Diese Seite ist die Datenschutzerklärung für die Android-App <code>com.simplegrow.simplegrow</code>.</div>
+    </section>
+
+    <!-- ========================= ENGLISH ========================= -->
+    <section id="en" hidden>
+      <p><strong>Last updated:</strong> December 4, 2026 · App version 0.11.0</p>
+
+      <p>Simple Grow App is a private grow journal for Android. Plants, watering and care entries, photos and settings are stored exclusively on your device. There is no account, no developer server and no cloud sync.</p>
+
+      <h2>1. Controller</h2>
+      <p>
+        Manuel Huebner<br>
+        Nuremberg, Germany<br>
+        Contact: <a href="https://github.com/floetfried">github.com/floetfried</a>
+      </p>
+
+      <h2>2. Summary</h2>
+      <ul>
+        <li>The developer does not collect personal data.</li>
+        <li>No ads, tracking, analytics or crash-reporting SDKs.</li>
+        <li>No cloud, no account, no transmission to developer servers.</li>
+        <li>Backups are created only when you explicitly export them – you choose where they go.</li>
+      </ul>
+
+      <h2>3. Data stored locally</h2>
+      <p>The app stores on your device:</p>
+      <ul>
+        <li>Grows, plants, planting date, growth phase and phase start.</li>
+        <li>Watering and care entries including additives, actions and notes.</li>
+        <li>Photos selected through the Android Photo Picker.</li>
+        <li>Settings such as the current grow and local purchase state.</li>
+      </ul>
+      <p>This data is not transmitted to the developer. The app is not configured for Android cloud backup.</p>
+
+      <h2>4. Calendar</h2>
+      <p>With the <code>READ_CALENDAR</code> and <code>WRITE_CALENDAR</code> permissions, the app writes watering/care events and optional reminders to your system calendar. Calendar data is processed by your calendar provider (e.g. Google) under its privacy policy. Without permission, entries are stored locally only.</p>
+
+      <h2>5. Photos</h2>
+      <p>Photos are selected through the Android Photo Picker and copied into the app's local storage. There is no upload, no face recognition and no sharing with third parties.</p>
+
+      <h2>6. Backup and export</h2>
+      <p>You can export a ZIP backup (JSON, calendar ICS and photos) through the system file dialog at any time. You decide where the file is stored or with whom it is shared. The developer has no access to exported files.</p>
+
+      <h2>7. In-app purchases</h2>
+      <p>The “Unlimited plants” unlock (product ID <code>unlimited_plants</code>) is handled by Google Play Billing. Google processes payment and account data. The developer does not receive full payment details, only whether the product is unlocked. Google's <a href="https://policies.google.com/privacy">privacy policy</a> applies.</p>
+
+      <h2>8. Permissions</h2>
+      <ul>
+        <li><code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code> – calendar events and reminders.</li>
+        <li><code>com.android.vending.BILLING</code> – one-time in-app purchase.</li>
+        <li>No storage, camera, location or advertising permissions.</li>
+      </ul>
+
+      <h2>9. No ads, no tracking</h2>
+      <p>The app contains no advertising, analytics or crash-reporting SDKs. No usage profiles are created and no data is sold.</p>
+
+      <h2>10. Children and teenagers</h2>
+      <p>The app is intended for adults (18+) in the context of private plant cultivation. It does not collect personal data and is not directed at children.</p>
+
+      <h2>11. Retention and deletion</h2>
+      <p>Local data remains on your device until you delete it in the app or uninstall the app. Exported backups are stored where you chose and must be deleted there.</p>
+
+      <h2>12. Your rights</h2>
+      <p>Because the developer does not process personal data on its own systems, you can generally exercise access, rectification and erasure directly in the app. For questions about this policy, use the contact above. You also have the right to lodge a complaint with a data protection authority.</p>
+
+      <h2>13. Changes</h2>
+      <p>This policy may be updated when new features are added. The current version is always available on this page.</p>
+
+      <div class="note">This page is the privacy policy for the Android app <code>com.simplegrow.simplegrow</code>.</div>
+    </section>
 
     <div class="footer">
-      Simple Grow App v0.1.0 &middot; com.simplegrow.simplegrow
+      <span>Simple Grow App v0.11.0 · com.simplegrow.simplegrow</span>
+      <span><a href="https://github.com/floetfried">github.com/floetfried</a></span>
     </div>
-  </div>
+  </main>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('[data-lang]');
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        document.getElementById('de').hidden = lang !== 'de';
+        document.getElementById('en').hidden = lang !== 'en';
+        buttons.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+        try { localStorage.setItem('sg-lang', lang); } catch (e) {}
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+      });
+      var stored = null;
+      try { stored = localStorage.getItem('sg-lang'); } catch (e) {}
+      var browser = (navigator.language || 'de').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
+      setLang(stored || browser);
+    })();
+  </script>
 </body>
 </html>
