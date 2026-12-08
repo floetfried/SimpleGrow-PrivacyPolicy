@@ -141,7 +141,7 @@
 
     <!-- ========================= DEUTSCH ========================= -->
     <section id="de">
-      <p><strong>Stand:</strong> 8. Dezember 2026 · App-Version 0.11.8</p>
+      <p><strong>Stand:</strong> 8. Dezember 2026 · App-Version 0.11.9</p>
 
       <p>Simple Grow App ist ein privates Grow-Tagebuch für Android. Die App speichert Pflanzen, Gieß- und Pflege-Einträge, Fotos und Einstellungen ausschließlich lokal auf deinem Gerät. Es gibt keinen Account, keinen Anbieter-Server und keine Cloud-Synchronisation.</p>
 
@@ -156,7 +156,7 @@
       <ul>
         <li>Keine Erhebung personenbezogener Daten durch den Anbieter.</li>
         <li>Keine Werbung, kein Tracking, keine Analyse- oder Crash-SDKs.</li>
-        <li>Keine Cloud, kein Account, keine Übertragung an Anbieter-Server.</li>
+        <li>Keine Cloud, kein Account. Keine Übertragung an Anbieter-Server – außer du nutzt freiwillig die optionale KI-Fotoanalyse und stimmst der Übertragung an den gewählten KI-Anbieter ausdrücklich zu.</li>
         <li>Backups entstehen nur auf deinem Gerät – manuell oder als optionales automatisches Backup in einen von dir gewählten Ordner.</li>
       </ul>
 
@@ -166,16 +166,28 @@
         <li>Grows, Pflanzen, Pflanzdatum, Wachstumsphase und Phasenstart.</li>
         <li>Gieß- und Pflege-Einträge inklusive Zusätzen, Aktionen und Notizen.</li>
         <li>Fotos, die du über den Android Photo Picker auswählst oder mit der System-Kamera aufnimmst.</li>
-        <li>Einstellungen wie der aktuelle Grow und der lokale Kaufstatus.</li>
+        <li>Einstellungen wie der aktuelle Grow, der lokale Kaufstatus und – falls genutzt – der verschlüsselte API-Key für die optionale KI-Analyse.</li>
+        <li>Optional: Ergebnisse der KI-Analyse (Diagnose, Anbieter, Modell, Zeitpunkt, ausgewählte Fotos).</li>
         <li>Optional eine App-PIN – ausschließlich als PBKDF2-Hash mit Salt, nie im Klartext.</li>
       </ul>
-      <p>Diese Daten werden nicht an den Anbieter übertragen. Die App ist nicht für das Android-Cloud-Backup konfiguriert.</p>
+      <p>Diese Daten werden nicht an den Anbieter übertragen. Ausnahme ist die optionale KI-Fotoanalyse (Abschnitt 5): Dort gehen ausgewählte Inhalte auf ausdrücklichen Wunsch an den gewählten KI-Anbieter. Die App ist nicht für das Android-Cloud-Backup konfiguriert.</p>
 
       <h2>4. Kalender</h2>
       <p>Mit den Berechtigungen <code>READ_CALENDAR</code> und <code>WRITE_CALENDAR</code> schreibt die App Gieß-/Pflege-Termine und optionale Erinnerungen in deinen Systemkalender. Die Kalenderdaten werden vom jeweiligen Kalenderanbieter (z. B. Google) verarbeitet; dort gelten dessen Datenschutzbestimmungen. Das lässt sich in den Einstellungen unter „Kalender" jederzeit abschalten; dann werden keine Termine geschrieben und keine Kalender-Berechtigung angefragt. Erinnerungen werden in diesem Fall als lokale App-Benachrichtigung auf dem Gerät geplant. Ohne Berechtigung werden Einträge nur lokal gespeichert.</p>
 
       <h2>5. Fotos</h2>
-      <p>Fotos wählst du über den Android Photo Picker aus oder nimmst sie mit der System-Kamera auf. Die App kopiert das Bild in ihren lokalen App-Speicher. Es gibt keinen Upload, keine Gesichtserkennung und keine Weitergabe an Dritte.</p>
+      <p>Fotos wählst du über den Android Photo Picker aus oder nimmst sie mit der System-Kamera auf. Die App kopiert das Bild in ihren lokalen App-Speicher. Es gibt keinen Upload, keine Gesichtserkennung und keine Weitergabe an Dritte – außer du startest ausdrücklich eine KI-Analyse.</p>
+      <h3>Optionale KI-Fotoanalyse (Alpha)</h3>
+      <p>Die KI-Analyse ist freiwillig und standardmäßig nicht eingerichtet. Sie funktioniert nur, wenn du in den Einstellungen einen eigenen API-Key hinterlegst und der Übertragung ausdrücklich zustimmst.</p>
+      <p>Bei einer Analyse werden das ausgewählte Foto (maximal 1024 px, ohne EXIF/GPS) und – bei der Pflanzen-/Grow-Bewertung – Kontextdaten (Pflanzenname, Phase, Woche, Status, letzte Bewässerung) an den von dir gewählten Anbieter gesendet:</p>
+      <ul>
+        <li>DeepSeek (China) – <a href="https://www.deepseek.com/privacy">Datenschutz</a></li>
+        <li>OpenAI (USA) – <a href="https://openai.com/policies/privacy-policy">Privacy Policy</a></li>
+        <li>Google Gemini (USA) – <a href="https://policies.google.com/privacy">Datenschutz</a></li>
+        <li>OpenRouter (USA) – <a href="https://openrouter.ai/privacy">Privacy Policy</a></li>
+      </ul>
+      <p>Der jeweilige Anbieter verarbeitet die Daten nach seinen eigenen Bedingungen (Speicherdauer, Training, Löschung). Der App-Anbieter betreibt keinen Server und erhält keine Kopie. Ergebnisse werden nur lokal gespeichert. Du kannst die Einwilligung pro Anbieter verweigern, den Key löschen oder die Analyse nicht nutzen – die App bleibt dann vollständig lokal.</p>
+
 
       <h2>6. Backup und Export</h2>
       <p>Du kannst jederzeit ein ZIP-Backup (JSON, Kalender-ICS und Fotos) über den System-Dateidialog exportieren. Optional legt die App automatisch regelmäßige Backups in einem von dir gewählten Ordner ab (Storage Access Framework). Wohin die Datei gespeichert oder mit wem sie geteilt wird, entscheidest du. Der Anbieter erhält keinen Zugriff auf exportierte Dateien.</p>
@@ -187,12 +199,13 @@
       <ul>
         <li><code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code> – Kalender-Termine und Erinnerungen (optional).</li>
         <li><code>POST_NOTIFICATIONS</code> – lokale Erinnerungen als App-Benachrichtigung.</li>
+        <li><code>INTERNET</code> – ausschließlich für die optionale KI-Analyse über HTTPS.</li>
         <li><code>com.android.vending.BILLING</code> – einmaliger In-App-Kauf.</li>
         <li>Keine Speicher-, Standort- oder Werbe-Berechtigungen. Für Fotos wird die System-Kamera per Intent genutzt; die App hält keine eigene Kamera-Berechtigung.</li>
       </ul>
 
       <h2>9. Keine Werbung, kein Tracking</h2>
-      <p>Die App enthält keine Werbe-, Analyse- oder Crash-Reporting-SDKs. Es werden keine Nutzungsprofile erstellt und keine Daten verkauft.</p>
+      <p>Die App enthält keine Werbe-, Analyse- oder Crash-Reporting-SDKs. Es werden keine Nutzungsprofile erstellt und keine Daten verkauft. Die optionale KI-Analyse ist kein Tracking: Es werden nur die von dir ausgewählten Inhalte an den von dir gewählten Anbieter gesendet.</p>
 
       <h2>10. Kinder und Jugendliche</h2>
       <p>Die App richtet sich an Erwachsene (18+) im Kontext des privaten Pflanzenanbaus. Sie erhebt keine personenbezogenen Daten und ist nicht an Kinder gerichtet.</p>
@@ -211,7 +224,7 @@
 
     <!-- ========================= ENGLISH ========================= -->
     <section id="en" hidden>
-      <p><strong>Last updated:</strong> December 8, 2026 · App version 0.11.8</p>
+      <p><strong>Last updated:</strong> December 8, 2026 · App version 0.11.9</p>
 
       <p>Simple Grow App is a private grow journal for Android. Plants, watering and care entries, photos and settings are stored exclusively on your device. There is no account, no developer server and no cloud sync.</p>
 
@@ -226,7 +239,7 @@
       <ul>
         <li>The developer does not collect personal data.</li>
         <li>No ads, tracking, analytics or crash-reporting SDKs.</li>
-        <li>No cloud, no account, no transmission to developer servers.</li>
+        <li>No cloud, no account. No transmission to developer servers – unless you voluntarily use the optional AI photo analysis and explicitly agree to sending data to your chosen AI provider.</li>
         <li>Backups stay on your device – either a manual export or an optional automatic backup in a folder you choose.</li>
       </ul>
 
@@ -236,16 +249,28 @@
         <li>Grows, plants, planting date, growth phase and phase start.</li>
         <li>Watering and care entries including additives, actions and notes.</li>
         <li>Photos selected through the Android Photo Picker or taken with the system camera.</li>
-        <li>Settings such as the current grow and local purchase state.</li>
+        <li>Settings such as the current grow, local purchase state and – if used – the encrypted API key for the optional AI analysis.</li>
+        <li>Optional: AI analysis results (diagnosis, provider, model, timestamp, selected photos).</li>
         <li>Optionally an app PIN – stored only as a PBKDF2 hash with salt, never in plain text.</li>
       </ul>
-      <p>This data is not transmitted to the developer. The app is not configured for Android cloud backup.</p>
+      <p>This data is not transmitted to the developer. The exception is the optional AI photo analysis (section 5): there, selected content is sent to your chosen AI provider at your explicit request. The app is not configured for Android cloud backup.</p>
 
       <h2>4. Calendar</h2>
       <p>With the <code>READ_CALENDAR</code> and <code>WRITE_CALENDAR</code> permissions, the app writes watering/care events and optional reminders to your system calendar. Calendar data is processed by your calendar provider (e.g. Google) under its privacy policy. You can turn this off under Settings → Calendar at any time; then no events are written and no calendar permission is requested. In that case reminders are scheduled as local app notifications on the device. Without permission, entries are stored locally only.</p>
 
       <h2>5. Photos</h2>
-      <p>Photos are selected through the Android Photo Picker or taken with the system camera and copied into the app's local storage. There is no upload, no face recognition and no sharing with third parties.</p>
+      <p>Photos are selected through the Android Photo Picker or taken with the system camera and copied into the app's local storage. There is no upload, no face recognition and no sharing with third parties – unless you explicitly start an AI analysis.</p>
+      <h3>Optional AI photo analysis (alpha)</h3>
+      <p>The AI analysis is voluntary and not configured by default. It only works if you add your own API key in Settings and explicitly agree to the transfer.</p>
+      <p>During an analysis, the selected photo (max. 1024 px, without EXIF/GPS) and – for the plant/grow assessment – context data (plant name, phase, week, status, last watering) are sent to your chosen provider:</p>
+      <ul>
+        <li>DeepSeek (China) – <a href="https://www.deepseek.com/privacy">privacy policy</a></li>
+        <li>OpenAI (USA) – <a href="https://openai.com/policies/privacy-policy">privacy policy</a></li>
+        <li>Google Gemini (USA) – <a href="https://policies.google.com/privacy">privacy policy</a></li>
+        <li>OpenRouter (USA) – <a href="https://openrouter.ai/privacy">privacy policy</a></li>
+      </ul>
+      <p>The respective provider processes the data under its own terms (retention, training, deletion). The app developer runs no server and receives no copy. Results are stored locally only. You can refuse consent per provider, delete the key or simply not use the analysis – the app then remains fully local.</p>
+
 
       <h2>6. Backup and export</h2>
       <p>You can export a ZIP backup (JSON, calendar ICS and photos) through the system file dialog at any time. Optionally the app automatically creates regular backups in a folder you choose (Storage Access Framework). You decide where the file is stored or with whom it is shared. The developer has no access to exported files.</p>
@@ -257,12 +282,13 @@
       <ul>
         <li><code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code> – calendar events and reminders (optional).</li>
         <li><code>POST_NOTIFICATIONS</code> – local reminders as app notifications.</li>
+        <li><code>INTERNET</code> – only for the optional AI analysis via HTTPS.</li>
         <li><code>com.android.vending.BILLING</code> – one-time in-app purchase.</li>
         <li>No storage, location or advertising permissions. Photos use the system camera via an intent; the app holds no camera permission itself.</li>
       </ul>
 
       <h2>9. No ads, no tracking</h2>
-      <p>The app contains no advertising, analytics or crash-reporting SDKs. No usage profiles are created and no data is sold.</p>
+      <p>The app contains no advertising, analytics or crash-reporting SDKs. No usage profiles are created and no data is sold. The optional AI analysis is not tracking: only the content you select is sent to your chosen provider.</p>
 
       <h2>10. Children and teenagers</h2>
       <p>The app is intended for adults (18+) in the context of private plant cultivation. It does not collect personal data and is not directed at children.</p>
@@ -280,7 +306,7 @@
     </section>
 
     <div class="footer">
-      <span>Simple Grow App v0.11.8 · com.simplegrow.simplegrow</span>
+      <span>Simple Grow App v0.11.9 · com.simplegrow.simplegrow</span>
       <span><a href="https://github.com/floetfried">github.com/floetfried</a></span>
     </div>
   </main>
