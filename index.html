@@ -141,7 +141,7 @@
 
     <!-- ========================= DEUTSCH ========================= -->
     <section id="de">
-      <p><strong>Stand:</strong> 8. Dezember 2026 · App-Version 0.11.3</p>
+      <p><strong>Stand:</strong> 8. Dezember 2026 · App-Version 0.11.5</p>
 
       <p>Simple Grow App ist ein privates Grow-Tagebuch für Android. Die App speichert Pflanzen, Gieß- und Pflege-Einträge, Fotos und Einstellungen ausschließlich lokal auf deinem Gerät. Es gibt keinen Account, keinen Anbieter-Server und keine Cloud-Synchronisation.</p>
 
@@ -157,7 +157,7 @@
         <li>Keine Erhebung personenbezogener Daten durch den Anbieter.</li>
         <li>Keine Werbung, kein Tracking, keine Analyse- oder Crash-SDKs.</li>
         <li>Keine Cloud, kein Account, keine Übertragung an Anbieter-Server.</li>
-        <li>Backups werden nur auf ausdrücklichen Export hin erstellt – du entscheidest, wohin.</li>
+        <li>Backups entstehen nur auf deinem Gerät – manuell oder als optionales automatisches Backup in einen von dir gewählten Ordner.</li>
       </ul>
 
       <h2>3. Lokal gespeicherte Daten</h2>
@@ -167,6 +167,7 @@
         <li>Gieß- und Pflege-Einträge inklusive Zusätzen, Aktionen und Notizen.</li>
         <li>Fotos, die du über den Android Photo Picker auswählst.</li>
         <li>Einstellungen wie der aktuelle Grow und der lokale Kaufstatus.</li>
+        <li>Optional eine App-PIN – ausschließlich als PBKDF2-Hash mit Salt, nie im Klartext.</li>
       </ul>
       <p>Diese Daten werden nicht an den Anbieter übertragen. Die App ist nicht für das Android-Cloud-Backup konfiguriert.</p>
 
@@ -177,7 +178,7 @@
       <p>Fotos wählst du über den Android Photo Picker aus. Die App kopiert das Bild in ihren lokalen App-Speicher. Es gibt keinen Upload, keine Gesichtserkennung und keine Weitergabe an Dritte.</p>
 
       <h2>6. Backup und Export</h2>
-      <p>Du kannst jederzeit ein ZIP-Backup (JSON, Kalender-ICS und Fotos) über den System-Dateidialog exportieren. Wohin die Datei gespeichert oder mit wem sie geteilt wird, entscheidest du. Der Anbieter erhält keinen Zugriff auf exportierte Dateien.</p>
+      <p>Du kannst jederzeit ein ZIP-Backup (JSON, Kalender-ICS und Fotos) über den System-Dateidialog exportieren. Optional legt die App automatisch regelmäßige Backups in einem von dir gewählten Ordner ab (Storage Access Framework). Wohin die Datei gespeichert oder mit wem sie geteilt wird, entscheidest du. Der Anbieter erhält keinen Zugriff auf exportierte Dateien.</p>
 
       <h2>7. In-App-Käufe</h2>
       <p>Die Freischaltung „Unbegrenzte Pflanzen“ (Produkt-ID <code>unlimited_plants</code>) läuft über Google Play Billing. Google verarbeitet dabei Zahlungs- und Kontodaten. Der Anbieter erhält keine vollständigen Zahlungsdaten, sondern nur die Information, ob das Produkt freigeschaltet ist. Es gilt die <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</p>
@@ -209,7 +210,7 @@
 
     <!-- ========================= ENGLISH ========================= -->
     <section id="en" hidden>
-      <p><strong>Last updated:</strong> December 8, 2026 · App version 0.11.3</p>
+      <p><strong>Last updated:</strong> December 8, 2026 · App version 0.11.5</p>
 
       <p>Simple Grow App is a private grow journal for Android. Plants, watering and care entries, photos and settings are stored exclusively on your device. There is no account, no developer server and no cloud sync.</p>
 
@@ -225,7 +226,7 @@
         <li>The developer does not collect personal data.</li>
         <li>No ads, tracking, analytics or crash-reporting SDKs.</li>
         <li>No cloud, no account, no transmission to developer servers.</li>
-        <li>Backups are created only when you explicitly export them – you choose where they go.</li>
+        <li>Backups stay on your device – either a manual export or an optional automatic backup in a folder you choose.</li>
       </ul>
 
       <h2>3. Data stored locally</h2>
@@ -235,6 +236,7 @@
         <li>Watering and care entries including additives, actions and notes.</li>
         <li>Photos selected through the Android Photo Picker.</li>
         <li>Settings such as the current grow and local purchase state.</li>
+        <li>Optionally an app PIN – stored only as a PBKDF2 hash with salt, never in plain text.</li>
       </ul>
       <p>This data is not transmitted to the developer. The app is not configured for Android cloud backup.</p>
 
@@ -245,7 +247,7 @@
       <p>Photos are selected through the Android Photo Picker and copied into the app's local storage. There is no upload, no face recognition and no sharing with third parties.</p>
 
       <h2>6. Backup and export</h2>
-      <p>You can export a ZIP backup (JSON, calendar ICS and photos) through the system file dialog at any time. You decide where the file is stored or with whom it is shared. The developer has no access to exported files.</p>
+      <p>You can export a ZIP backup (JSON, calendar ICS and photos) through the system file dialog at any time. Optionally the app automatically creates regular backups in a folder you choose (Storage Access Framework). You decide where the file is stored or with whom it is shared. The developer has no access to exported files.</p>
 
       <h2>7. In-app purchases</h2>
       <p>The “Unlimited plants” unlock (product ID <code>unlimited_plants</code>) is handled by Google Play Billing. Google processes payment and account data. The developer does not receive full payment details, only whether the product is unlocked. Google's <a href="https://policies.google.com/privacy">privacy policy</a> applies.</p>
@@ -276,7 +278,7 @@
     </section>
 
     <div class="footer">
-      <span>Simple Grow App v0.11.3 · com.simplegrow.simplegrow</span>
+      <span>Simple Grow App v0.11.5 · com.simplegrow.simplegrow</span>
       <span><a href="https://github.com/floetfried">github.com/floetfried</a></span>
     </div>
   </main>
